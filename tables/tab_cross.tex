@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering
+\caption{Paired contrasts on the three problems (Gemma 3 12B, exact reports). $\Delta$ is the change in mean error of the first arm relative to the second, in per cent (negative: first arm better); wins is the number of runs in which the first arm has the lower error; $p$ is from the Wilcoxon signed-rank test over runs.}
+\label{tab:cross}
+\begin{tabular}{l rrr rrr rrr}
+\toprule
+ & \multicolumn{3}{c}{Knapsack} & \multicolumn{3}{c}{Flow shop} & \multicolumn{3}{c}{Vehicle routing}\\
+Contrast & $\Delta$ (\%) & wins & $p$ & $\Delta$ (\%) & wins & $p$ & $\Delta$ (\%) & wins & $p$\\
+\midrule
+L1 text report vs no response & $-43$ & 29/30 & $<10^{-8}$ & $+8$ & 12/30 & $=0.02$ & $-4$ & 15/30 & $=0.35$\\
+L1 text report vs hypermutation & $-39$ & 30/30 & $<10^{-8}$ & $-9$ & 24/30 & $<10^{-4}$ & $-13$ & 24/30 & $<10^{-3}$\\
+L0 no report vs no response & $-14$ & 21/30 & $<10^{-2}$ & $+10$ & 7/30 & $<10^{-3}$ & $+7$ & 8/30 & $=0.02$\\
+Hypermutation vs no response & $-6$ & 18/30 & $=0.43$ & $+18$ & 3/30 & $<10^{-7}$ & $+11$ & 8/30 & $<10^{-3}$\\
+\midrule
+L1 text report vs L0 no report & $-34$ & 30/30 & $<10^{-8}$ & $-2$ & 18/30 & $=0.18$ & $-10$ & 24/30 & $<10^{-3}$\\
+L1 vs P1 placebo report & $-39$ & 30/30 & $<10^{-8}$ & $-16$ & 28/30 & $<10^{-6}$ & $-15$ & 26/30 & $<10^{-4}$\\
+L1 vs P2 scrambled targets & $-35$ & 30/30 & $<10^{-8}$ & $-14$ & 28/30 & $<10^{-6}$ & $-13$ & 24/30 & $<10^{-4}$\\
+V1 chart vs Vp placebo chart & $-12$ & 25/30 & $<10^{-4}$ & $-22$ & 29/30 & $<10^{-8}$ & $-14$ & 24/30 & $<10^{-3}$\\
+V1 chart vs A2 decoy labels & $-17$ & 27/30 & $<10^{-6}$ & $-19$ & 29/30 & $<10^{-8}$ & $-14$ & 24/30 & $<10^{-4}$\\
+\bottomrule
+\end{tabular}
+\end{table*}

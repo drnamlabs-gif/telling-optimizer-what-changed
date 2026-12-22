@@ -1,0 +1,29 @@
+none        exact   no response              n=30 err= 11.46+-0.79 | vs hyper:   -9.7% wins 22/30 p=6.7e-04
+none        exact   random immigrants        n=30 err= 11.34+-0.85 | vs none:   -1.1% wins 20/30 p=3.8e-01 | vs hyper:  -10.7% wins 25/30 p=8.7e-04
+none        exact   hypermutation            n=30 err= 12.69+-0.88 | vs none:  +10.7% wins 8/30 p=6.7e-04
+gemma3-12b  exact   L0 no report             n=30 err= 12.31+-0.86 | vs none:   +7.4% wins 8/30 p=1.7e-02 | vs hyper:   -3.0% wins 16/30 p=4.4e-01
+gemma3-12b  exact   L1 text report           n=30 err= 11.04+-0.71 | vs none:   -3.6% wins 15/30 p=3.5e-01 | vs hyper:  -13.0% wins 24/30 p=3.8e-04
+gemma3-12b  exact   P1 placebo report        n=30 err= 13.07+-0.90 | vs none:  +14.0% wins 4/30 p=1.6e-05 | vs hyper:   +2.9% wins 13/30 p=2.9e-01
+gemma3-12b  exact   P2 scrambled targets     n=30 err= 12.63+-0.87 | vs none:  +10.2% wins 10/30 p=4.7e-03 | vs hyper:   -0.5% wins 18/30 p=5.3e-01
+gemma3-12b  exact   V0 table                 n=30 err= 11.25+-0.78 | vs none:   -1.8% wins 18/30 p=4.8e-01 | vs hyper:  -11.3% wins 23/30 p=2.8e-03
+gemma3-12b  exact   V1 chart                 n=30 err= 11.73+-0.78 | vs none:   +2.4% wins 13/30 p=3.2e-01 | vs hyper:   -7.6% wins 19/30 p=5.0e-02
+gemma3-12b  exact   Vp placebo chart         n=30 err= 13.56+-0.90 | vs none:  +18.3% wins 5/30 p=1.2e-06 | vs hyper:   +6.9% wins 10/30 p=1.1e-02
+gemma3-12b  exact   A1 chart, no labels      n=30 err= 13.18+-0.86 | vs none:  +15.0% wins 7/30 p=5.6e-05 | vs hyper:   +3.9% wins 12/30 p=3.7e-01
+gemma3-12b  exact   A2 chart, decoy labels   n=30 err= 13.72+-0.83 | vs none:  +19.7% wins 2/30 p=3.5e-08 | vs hyper:   +8.1% wins 7/30 p=2.0e-03
+gemma3-12b  exact   A3 blank chart           n=30 err= 13.25+-0.88 | vs none:  +15.6% wins 5/30 p=1.2e-05 | vs hyper:   +4.4% wins 12/30 p=2.4e-01
+gemma3-12b  partial L1 text report           n=30 err= 12.40+-0.83 | vs none:   +8.2% wins 12/30 p=1.3e-02 | vs hyper:   -2.3% wins 19/30 p=3.2e-01
+gemma3-12b  vague   L1 text report           n=30 err= 12.55+-0.82 | vs none:   +9.5% wins 8/30 p=1.5e-03 | vs hyper:   -1.1% wins 15/30 p=6.9e-01
+gemma3-27b  exact   L1 text report           n=30 err= 11.95+-0.71 | vs none:   +4.3% wins 10/30 p=3.5e-02 | vs hyper:   -5.9% wins 19/30 p=1.4e-01
+gemma3-4b   exact   L1 text report           n=30 err= 11.78+-0.77 | vs none:   +2.8% wins 12/30 p=2.1e-01 | vs hyper:   -7.2% wins 19/30 p=5.8e-02
+
+action audit (12B, exact): recall precision wrong-direction immigrants boost secs/call
+L0 no report             rec=0.00 prec=0.00 wrongdir=0.00 (n=0) imm=0.11 boost=3.3 secs=5.0
+P1 placebo report        rec=0.08 prec=0.09 wrongdir=0.00 (n=0) imm=0.08 boost=3.3 secs=5.0
+P2 scrambled targets     rec=0.10 prec=0.12 wrongdir=0.00 (n=0) imm=0.08 boost=3.3 secs=5.0
+L1 text report           rec=0.67 prec=0.81 wrongdir=0.00 (n=0) imm=0.08 boost=3.3 secs=5.1
+V0 table                 rec=0.75 prec=1.00 wrongdir=0.00 (n=0) imm=0.08 boost=3.1 secs=4.6
+A3 blank chart           rec=0.08 prec=0.10 wrongdir=0.00 (n=0) imm=0.09 boost=3.9 secs=5.0
+A1 chart, no labels      rec=0.25 prec=0.21 wrongdir=0.00 (n=0) imm=0.09 boost=3.7 secs=4.8
+Vp placebo chart         rec=0.13 prec=0.09 wrongdir=0.00 (n=0) imm=0.09 boost=3.8 secs=4.8
+V1 chart                 rec=0.92 prec=0.67 wrongdir=0.00 (n=0) imm=0.09 boost=3.8 secs=4.5
+A2 chart, decoy labels   rec=0.05 prec=0.04 wrongdir=0.00 (n=0) imm=0.09 boost=3.8 secs=5.1
