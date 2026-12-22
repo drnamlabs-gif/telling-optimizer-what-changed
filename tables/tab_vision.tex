@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\caption{What the vision agent reads (Gemma 3 12B, exact changes, 30 runs). Recall is the fraction of discontinued and devalued items that the agent removed; precision is the fraction of removed items that were discontinued or devalued. The comparison column tests each arm against the full chart V1.}
+\label{tab:vision}
+\setlength{\tabcolsep}{3pt}
+\footnotesize
+\begin{tabular}{lccccc}
+\toprule
+Input & Error & Recall & Precision & vs.\ V1 & $p$ \\
+\midrule
+V1: labelled chart & 141.9 & 0.61 & 0.75 & --- & --- \\
+A1: no labels & 178.4 & 0.06 & 0.06 & +26\% & $<10^{-5}$ \\
+A2: decoy labels & 171.3 & 0.01 & 0.01 & +21\% & $<10^{-6}$ \\
+A3: blank chart & 166.4 & 0.01 & 0.05 & +17\% & $<10^{-4}$ \\
+Vp: chart of another change & 160.8 & 0.02 & 0.02 & +13\% & $<10^{-4}$ \\
+V0: same content as table & 114.6 & 0.93 & 0.77 & -19\% & $<10^{-6}$ \\
+L1: text report & 105.7 & 0.94 & 0.86 & -26\% & $<10^{-7}$ \\
+\bottomrule
+\end{tabular}
+\end{table}

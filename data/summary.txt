@@ -1,0 +1,78 @@
+TABLE 1: gemma3:12b, exact reports. Error = mean over 20 post-change environments of (opt - best since change).
+arm                            n    mean     sd  median  worst env (mean)
+No response                   30   184.2   87.9   174.2             435.9
+Random immigrants             30   181.3   79.2   172.9             395.0
+Hypermutation                 30   176.0   57.3   182.0             355.4
+L0: LLM, no report            30   159.9   49.8   162.0             365.6
+P1: LLM, other report         30   174.0   51.3   171.5             398.5
+P2: LLM, ids scrambled        30   164.3   42.1   165.9             345.1
+Vp: other chart               30   160.8   42.7   164.9             340.0
+L1: LLM, text report          30   105.7   40.2   101.9             287.8
+V0: table                     30   114.6   45.1   112.1             308.6
+V1: chart                     30   141.9   52.4   136.5             415.0
+
+PAIRED COMPARISONS (a vs b; negative diff = a better). Wilcoxon over runs and over environments.
+llm          vs hyper           n=30 diff=  -70.3 (-40.0%) runs 30/30 p=1.9e-09 | env 486/600 p=5.1e-65
+llm          vs none            n=30 diff=  -78.6 (-42.6%) runs 29/30 p=3.7e-09 | env 481/600 p=8.2e-67
+llm          vs immig           n=30 diff=  -75.6 (-41.7%) runs 30/30 p=1.9e-09 | env 510/600 p=6.5e-70
+vlm          vs hyper           n=30 diff=  -34.1 (-19.4%) runs 27/30 p=8e-08 | env 416/600 p=5.6e-26
+table        vs hyper           n=30 diff=  -61.4 (-34.9%) runs 29/30 p=3.7e-09 | env 468/600 p=3.4e-52
+llm          vs llm_placebo     n=30 diff=  -68.3 (-39.3%) runs 30/30 p=1.9e-09 | env 499/600 p=2e-69
+llm          vs llm_randids     n=30 diff=  -58.6 (-35.7%) runs 30/30 p=1.9e-09 | env 508/600 p=2.2e-70
+vlm          vs vlm_placebo     n=30 diff=  -18.9 (-11.8%) runs 25/30 p=1.1e-05 | env 406/600 p=1.3e-17
+llm_nofo     vs hyper           n=30 diff=  -16.1 ( -9.2%) runs 22/30 p=0.0008 | env 356/600 p=4.5e-09
+llm_placebo  vs hyper           n=30 diff=   -2.0 ( -1.1%) runs 17/30 p=0.63 | env 304/600 p=0.14
+llm_randids  vs llm_placebo     n=30 diff=   -9.7 ( -5.6%) runs 21/30 p=0.0066 | env 325/600 p=0.012
+vlm          vs table           n=30 diff=  +27.3 (+23.8%) runs 4/30 p=6.9e-07 | env 204/600 p=4.8e-18
+vlm          vs llm             n=30 diff=  +36.3 (+34.3%) runs 2/30 p=2.6e-08 | env 182/600 p=1.2e-30
+table        vs llm             n=30 diff=   +8.9 ( +8.5%) runs 12/30 p=0.043 | env 265/600 p=0.0016
+vlm          vs vlm_nolabel     n=30 diff=  -36.5 (-20.4%) runs 27/30 p=2e-06 | env 412/600 p=3.4e-25
+vlm          vs vlm_wronglabel  n=30 diff=  -29.4 (-17.2%) runs 27/30 p=2.6e-07 | env 429/600 p=2.3e-32
+vlm          vs vlm_blank       n=30 diff=  -24.5 (-14.7%) runs 25/30 p=4.4e-05 | env 388/600 p=2e-16
+vlm_blank    vs llm_nofo        n=30 diff=   +6.5 ( +4.1%) runs 11/30 p=0.29 | env 301/600 p=0.91
+vlm_nolabel  vs vlm_blank       n=30 diff=  +12.0 ( +7.2%) runs 11/30 p=0.055 | env 268/600 p=0.018
+vlm_wronglabel vs vlm_placebo     n=30 diff=  +10.5 ( +6.5%) runs 11/30 p=0.026 | env 282/600 p=0.0081
+
+FIDELITY (gemma3:12b): mean error by report fidelity
+L1: LLM, text report   exact=105.7 (n=30)  partial=138.4 (n=30)  vague=166.9 (n=30)
+V0: table              exact=114.6 (n=30)  partial=136.8 (n=30)
+V1: chart              exact=141.9 (n=30)  partial=155.3 (n=30)
+  llm@partial vs hyper: diff=-37.5 (-21.3%) runs 27/30 p=3.9e-07
+  llm@partial vs llm@exact: diff=+32.8 runs 2/30 p=3.5e-08
+  llm@vague vs hyper: diff=-9.1 (-5.2%) runs 20/30 p=0.0081
+  llm@vague vs llm@exact: diff=+61.2 runs 0/30 p=1.9e-09
+  table@partial vs hyper: diff=-39.2 (-22.3%) runs 29/30 p=4.7e-08
+  table@partial vs table@exact: diff=+22.2 runs 3/30 p=1.2e-06
+  vlm@partial vs hyper: diff=-20.7 (-11.8%) runs 24/30 p=0.00031
+  vlm@partial vs vlm@exact: diff=+13.4 runs 4/30 p=0.00038
+
+MODEL SIZE (exact): mean error, seconds per call, tokens per call
+gemma3:4b   llm          n=30 err=  140.3 s/call= 2.70 in_tok=   273 out_tok=  103
+gemma3:4b   llm_placebo  n=30 err=  190.7 s/call= 2.68 in_tok=   273 out_tok=   85
+gemma3:4b   vlm          n=30 err=  149.4 s/call= 2.63 in_tok=   500 out_tok=   90
+  gemma3:4b llm vs llm_placebo: diff=-50.3 (-26.4%) runs 28/30 p=1.9e-08
+  gemma3:4b llm vs hyper: diff=-35.6 (-20.3%) runs 26/30 p=4.4e-06
+  gemma3:4b vlm vs hyper: diff=-26.5 (-15.1%) runs 26/30 p=1.2e-05
+gemma3:12b  llm          n=30 err=  105.7 s/call= 5.89 in_tok=   273 out_tok=   77
+gemma3:12b  llm_placebo  n=30 err=  174.0 s/call= 5.83 in_tok=   273 out_tok=   80
+gemma3:12b  vlm          n=30 err=  141.9 s/call= 5.96 in_tok=   500 out_tok=   87
+  gemma3:12b llm vs llm_placebo: diff=-68.3 (-39.3%) runs 30/30 p=1.9e-09
+  gemma3:12b llm vs hyper: diff=-70.3 (-40.0%) runs 30/30 p=1.9e-09
+  gemma3:12b vlm vs hyper: diff=-34.1 (-19.4%) runs 27/30 p=8e-08
+gemma3:27b  llm          n=30 err=  164.6 s/call= 8.43 in_tok=   273 out_tok=  157
+gemma3:27b  llm_placebo  n=30 err=  184.3 s/call= 7.47 in_tok=   273 out_tok=  114
+gemma3:27b  vlm          n=30 err=  133.8 s/call= 8.33 in_tok=   500 out_tok=   81
+  gemma3:27b llm vs llm_placebo: diff=-19.7 (-10.7%) runs 20/30 p=0.0076
+  gemma3:27b llm vs hyper: diff=-11.4 (-6.5%) runs 18/30 p=0.1
+  gemma3:27b vlm vs hyper: diff=-42.2 (-24.0%) runs 30/30 p=1.9e-09
+
+ACTION AUDIT (gemma3:12b, exact): how often the agent removed the right items
+L1: LLM, text report   drop precision=0.86 recall=0.94 adds/change=0.69 boost=3.11 immigrants=0.06 invalid ids=0
+V0: table              drop precision=0.77 recall=0.93 adds/change=1.36 boost=3.25 immigrants=0.08 invalid ids=4
+V1: chart              drop precision=0.75 recall=0.61 adds/change=2.73 boost=3.54 immigrants=0.10 invalid ids=59
+A1: chart, no id labels drop precision=0.06 recall=0.06 adds/change=3.52 boost=3.09 immigrants=0.10 invalid ids=0
+A2: chart, decoy id labels drop precision=0.01 recall=0.01 adds/change=2.69 boost=3.58 immigrants=0.10 invalid ids=85
+A3: blank chart        drop precision=0.05 recall=0.01 adds/change=1.31 boost=2.98 immigrants=0.10 invalid ids=0
+P1: LLM, other report  drop precision=0.02 recall=0.03 adds/change=0.86 boost=3.00 immigrants=0.07 invalid ids=0
+Vp: other chart        drop precision=0.02 recall=0.02 adds/change=1.22 boost=3.72 immigrants=0.10 invalid ids=60
+L0: LLM, no report     drop precision=0.03 recall=0.01 adds/change=2.36 boost=3.19 immigrants=0.10 invalid ids=0

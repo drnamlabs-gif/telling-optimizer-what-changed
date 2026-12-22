@@ -1,0 +1,27 @@
+\begin{table}[t]
+\centering
+\caption{Tracking error after a change (Gemma 3 12B, exact reports, 30 runs of 20 changes). Error is the mean over the post-change environments of the optimum minus the best fitness found since the change; worst is the error in the worst environment of a run, averaged over runs. The last three columns compare each arm with hypermutation on the same runs (Wilcoxon signed-rank test).}
+\label{tab:main}
+\setlength{\tabcolsep}{3.5pt}
+\footnotesize
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+Arm & Error & SD & Worst & vs.\ hyper & Runs better & $p$ \\
+\midrule
+\multicolumn{7}{l}{\emph{Classical responses}} \\
+No response & 184.2 & 87.9 & 436 & +5\% & 12/30 & 0.503 \\
+Random immigrants & 181.3 & 79.2 & 395 & +3\% & 17/30 & 0.808 \\
+Hypermutation & 176.0 & 57.3 & 355 & --- & --- & --- \\
+\multicolumn{7}{l}{\emph{Controls}} \\
+L0: no report & 159.9 & 49.8 & 366 & -9\% & 22/30 & $<10^{-3}$ \\
+P1: report of another change & 174.0 & 51.3 & 399 & -1\% & 17/30 & 0.626 \\
+P2: true report, ids scrambled & 164.3 & 42.1 & 345 & -7\% & 21/30 & 0.008 \\
+Vp: chart of another change & 160.8 & 42.7 & 340 & -9\% & 21/30 & 0.005 \\
+\multicolumn{7}{l}{\emph{Agent reads the change}} \\
+L1: text report & 105.7 & 40.2 & 288 & -40\% & 30/30 & $<10^{-8}$ \\
+V0: table & 114.6 & 45.1 & 309 & -35\% & 29/30 & $<10^{-8}$ \\
+V1: chart & 141.9 & 52.4 & 415 & -19\% & 27/30 & $<10^{-7}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}

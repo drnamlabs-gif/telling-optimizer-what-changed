@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering
+\caption{Model size (Gemma 3, exact reports, 30 runs each). Error as in Table~\ref{tab:main}. The middle columns give the fraction of affected items that the agent removed or inserted, by kind of event. Tokens are per call; seconds per call were measured on a shared local server and include queueing.}
+\label{tab:size}
+\setlength{\tabcolsep}{2.6pt}
+\footnotesize
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llccccccc}
+\toprule
+ & & & \multicolumn{2}{c}{Discontinued} & \multicolumn{2}{c}{Price drop} & & \\
+Model & Input & Error & rem. & ins. & rem. & ins. & Tok.\ in/out & s/call \\
+\midrule
+4B & text & 140.3 & 0.85 & 0.01 & 0.69 & 0.07 & 273/103 & 2.7 \\
+4B & chart & 149.4 & 0.48 & 0.02 & 0.54 & 0.02 & 500/90 & 2.6 \\
+4B & other text & 190.7 & 0.03 & 0.00 & 0.03 & 0.00 & 273/85 & 2.7 \\
+\addlinespace
+12B & text & 105.7 & 0.90 & 0.03 & 0.91 & 0.01 & 273/77 & 5.9 \\
+12B & chart & 141.9 & 0.56 & 0.09 & 0.62 & 0.08 & 500/87 & 6.0 \\
+12B & other text & 174.0 & 0.02 & 0.00 & 0.03 & 0.01 & 273/80 & 5.8 \\
+\addlinespace
+27B & text & 164.6 & 0.99 & 0.00 & 0.08 & 0.66 & 273/157 & 8.4 \\
+27B & chart & 133.8 & 0.47 & 0.17 & 0.36 & 0.29 & 500/81 & 8.3 \\
+27B & other text & 184.3 & 0.03 & 0.01 & 0.03 & 0.02 & 273/114 & 7.5 \\
+\bottomrule
+\end{tabular}}
+\end{table}
