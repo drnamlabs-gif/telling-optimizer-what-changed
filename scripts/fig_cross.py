@@ -145,7 +145,7 @@ def cell(c):
 
 
 L = [r"\begin{table*}[t]", r"\centering",
-     r"\caption{Paired contrasts on the three problems (Gemma 3 12B, exact reports). $\Delta$ is the change in mean error of the first arm relative to the second, in per cent (negative: first arm better); wins is the number of runs in which the first arm has the lower error; $p$ is from the Wilcoxon signed-rank test over runs.}",
+     r"\caption{Paired contrasts on the three problems (Gemma 3 12B, exact reports). $\Delta$ is the change in mean error of the first arm relative to the second, in per cent (negative: first arm better); wins is the number of runs in which the first arm has the lower error; $p$ is from the Wilcoxon signed-rank test over runs. Knapsack errors are divided by the mean optimum of the run, so values differ slightly from Table~\ref{tab:main}.}",
      r"\label{tab:cross}", r"\begin{tabular}{l rrr rrr rrr}", r"\toprule",
      r" & \multicolumn{3}{c}{Knapsack} & \multicolumn{3}{c}{Flow shop} & \multicolumn{3}{c}{Vehicle routing}\\",
      r"Contrast & $\Delta$ (\%) & wins & $p$ & $\Delta$ (\%) & wins & $p$ & $\Delta$ (\%) & wins & $p$\\", r"\midrule"]
